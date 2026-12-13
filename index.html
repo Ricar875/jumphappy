@@ -12,7 +12,8 @@ body{font-family:Arial,sans-serif;background:#FFF9E6;color:#1a1a2e;overflow-x:hi
 /* NAVBAR */
 nav{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);
     display:flex;justify-content:space-between;align-items:center;padding:12px 5%}
-.logo{font-size:1.4rem;font-weight:bold;color:#FF3B3B;text-decoration:none}
+.logo{font-size:1.4rem;font-weight:bold;color:#FF3B3B;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo img{width:45px;height:45px;border-radius:50%}
 .logo span{color:#1E90FF}
 .menu{display:flex;gap:15px;list-style:none}
 .menu a{text-decoration:none;color:#1a1a2e;font-weight:600;padding:8px 14px;border-radius:20px;transition:.3s}
@@ -23,4 +24,348 @@ nav{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 10px rgba
 /* HERO */
 .hero{background:linear-gradient(135deg,#9B59B6,#1E90FF,#4CAF50);
       color:#fff;text-align:center;padding:80px 5% 100px;position:relative;overflow:hidden}
-.hero h1{font-size:2
+.hero-logo{width:160px;height:160px;margin:0 auto 20px;border-radius:50%;overflow:hidden;
+  border:5px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pular 3s ease-in-out infinite}
+.hero-logo img{width:100%;height:100%;object-fit:cover}
+@keyframes pular{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.hero h1{font-size:2.8rem;margin-bottom:20px;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+.hero h1 em{color:#FFD400;font-style:normal}
+.hero p{font-size:1.2rem;max-width:600px;margin:0 auto 30px}
+.hero-btns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:1.1rem;
+     padding:16px 32px;border-radius:50px;transition:.3s;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn-whats{background:#25D366;color:#fff}
+.btn-claro{background:#FFD400;color:#1a1a2e}
+
+/* SEÇÕES */
+section{padding:70px 5%}
+.titulo{text-align:center;margin-bottom:50px}
+.titulo h2{font-size:2.2rem;color:#9B59B6}
+.titulo p{color:#666;margin-top:10px}
+.titulo .traco{width:80px;height:6px;border-radius:3px;margin:14px auto 0;
+  background:linear-gradient(90deg,#FF3B3B,#FFD400,#4CAF50,#1E90FF)}
+
+/* ATRAÇÕES */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.card{background:#fff;border-radius:20px;padding:25px 20px;text-align:center;
+      box-shadow:0 6px 20px rgba(0,0,0,.08);transition:.3s;border-top:8px solid var(--c,#FFD400)}
+.card:hover{transform:translateY(-8px);box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.card .emoji{font-size:3rem;display:block;margin-bottom:10px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:#777;font-size:.95rem}
+
+/* CARRINHOS COM FOTOS */
+.carrinhos{background:linear-gradient(180deg,#1a1a2e,#16213e);color:#fff}
+.carrinhos .titulo h2{color:#fff}
+.carrinhos .titulo p{color:#bbb}
+.grade-carros{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.card-carro{background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.2);transition:.3s}
+.card-carro:hover{transform:translateY(-8px);border-color:#FFD400}
+.card-carro img{width:100%;height:200px;object-fit:cover;display:block}
+.card-carro-info{padding:20px}
+.card-carro-info h3{color:#FFD400;margin-bottom:8px;font-size:1.2rem}
+.card-carro-info p{color:#ccc;font-size:.95rem}
+.card-carro-info .tag{display:inline-block;background:#FF4FA3;color:#fff;padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:700;margin-top:10px}
+
+/* COMO FUNCIONA */
+.como{background:#fff}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+.passo{text-align:center;padding:15px}
+.passo .num{font-size:2rem;font-weight:bold;width:70px;height:70px;line-height:70px;
+            border-radius:50%;margin:0 auto 12px;color:#fff}
+.passo h3{margin-bottom:6px}
+.passo p{color:#777;font-size:.9rem}
+
+/* PACOTES */
+.pacotes{background:linear-gradient(180deg,#FFF9E6,#ffe9f3)}
+.pacote{background:#fff;border-radius:24px;padding:30px 20px;text-align:center;
+        box-shadow:0 8px 24px rgba(0,0,0,.08);display:flex;flex-direction:column;transition:.3s}
+.pacote:hover{transform:translateY(-6px)}
+.pacote.destaque{border:3px solid #FFD400;transform:scale(1.05)}
+.selo{background:#FF3B3B;color:#fff;padding:6px 18px;border-radius:20px;font-weight:700;font-size:.85rem;
+      display:inline-block;margin-bottom:10px}
+.pacote h3{font-size:1.3rem;color:#9B59B6}
+.pacote .preco{font-size:2.5rem;font-weight:bold;color:#4CAF50;margin:10px 0}
+.pacote .preco small{font-size:1rem;color:#999;font-weight:normal}
+.pacote ul{list-style:none;text-align:left;margin:0 auto 20px;flex:1}
+.pacote li{padding:7px 0;border-bottom:1px dashed #eee;font-size:.95rem}
+.pacote li::before{content:"✅ "}
+.pacote .btn{font-size:1rem;padding:12px 24px;width:100%}
+
+/* GALERIA COM FOTOS REAIS */
+.galeria{background:#1a1a2e}
+.galeria .titulo h2{color:#fff}
+.galeria .titulo p{color:#bbb}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1200px;margin:0 auto}
+.foto{border-radius:18px;overflow:hidden;position:relative;cursor:pointer;transition:.4s;
+      box-shadow:0 8px 25px rgba(0,0,0,.4);min-height:220px}
+.foto:hover{transform:scale(1.04);box-shadow:0 15px 40px rgba(0,0,0,.6)}
+.foto img{width:100%;height:100%;object-fit:cover;transition:.5s;min-height:220px}
+.foto:hover img{transform:scale(1.1)}
+.foto .overlay{position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));
+  padding:15px;color:#fff;font-weight:700;font-size:1rem}
+
+/* DEPOIMENTOS */
+.depo{background:#fff}
+.depo .card p{font-style:italic;color:#555}
+.estrelas{color:#FFD400;font-size:1.2rem;margin-bottom:10px}
+.autor{margin-top:12px;font-weight:700;color:#1E90FF}
+
+/* CONTATO */
+.contato{background:linear-gradient(135deg,#FF3B3B,#FF4FA3,#FF8C00);color:#fff;text-align:center}
+.contato h2{color:#fff}
+.contato .traco{background:#fff}
+.contato p{font-size:1.15rem;margin-bottom:25px}
+.whats-grande{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;
+  font-size:1.2rem;font-weight:700;padding:20px 40px;border-radius:50px;text-decoration:none;
+  box-shadow:0 8px 0 rgba(0,0,0,.2);transition:.3s}
+.whats-grande:hover{transform:translateY(-4px);box-shadow:0 12px 0 rgba(0,0,0,.2)}
+
+/* RODAPÉ */
+footer{background:#1a1a2e;color:#ccc;text-align:center;padding:30px 5%;font-size:.9rem}
+footer a{color:#FFD400;text-decoration:none;font-weight:600}
+footer .redes{display:flex;justify-content:center;gap:15px;margin:12px 0}
+footer .redes a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:.3s}
+footer .redes a:hover{background:#FFD400;transform:translateY(-3px)}
+
+/* WHATSAPP FLUTUANTE */
+.whats-flutuante{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;font-size:1.8rem;
+  width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,.5);z-index:200;animation:pulso 2s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* RESPONSIVO */
+@media(max-width:760px){
+  .menu{position:fixed;top:60px;right:-100%;flex-direction:column;background:#fff;width:80%;
+        height:100vh;padding:25px;gap:12px;box-shadow:-5px 0 15px rgba(0,0,0,.1);transition:.4s}
+  .menu.aberto{right:0}
+  .hamburger{display:block}
+  .pacote.destaque{transform:none}
+  .hero h1{font-size:2rem}
+  .whats-grande{font-size:1rem;padding:16px 28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#inicio" class="logo">
+    <img src="logo.png" alt="Jump Happy">
+    JUMP <span>HAPPY</span>
+  </a>
+  <button class="hamburger" onclick="document.querySelector('.menu').classList.toggle('aberto')">☰</button>
+  <ul class="menu">
+    <li><a href="#atracoes">Atrações</a></li>
+    <li><a href="#carrinhos">Carrinhos</a></li>
+    <li><a href="#pacotes">Pacotes</a></li>
+    <li><a href="#galeria">Fotos</a></li>
+    <li><a class="btn-nav" href="https://wa.me/5575988048535?text=Olá! Quero um orçamento 🎉">📲 Orçamento</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <div class="hero-logo">
+    <img src="logo.png" alt="Jump Happy Logo">
+  </div>
+  <h1>A festa mais <em>divertida</em><br>da sua cidade! 🎈</h1>
+  <p>Castelos infláveis, tobogãs, carrinhos elétricos, motos, patinetes, cama elástica, pipoca e algodão doce. A gente leva a alegria até você!</p>
+  <div class="hero-btns">
+    <a class="btn btn-whats" href="https://wa.me/5575988048535?text=Olá! Quero um orçamento 🎈">💬 Chamar no WhatsApp</a>
+    <a class="btn btn-claro" href="#atracoes">🎪 Ver Atrações</a>
+  </div>
+</header>
+
+<!-- ATRAÇÕES -->
+<section id="atracoes">
+  <div class="titulo">
+    <h2>Nossas Atrações 🎠</h2>
+    <p>Tudo que a festa precisa para virar a mais divertida da região!</p>
+    <div class="traco"></div>
+  </div>
+  <div class="grade">
+    <div class="card" style="--c:#FF3B3B"><span class="emoji">🏰</span><h3>Castelo Inflável</h3><p>Pula-pula colorido e seguro para a criançada gastar energia.</p></div>
+    <div class="card" style="--c:#4CAF50"><span class="emoji">🛝</span><h3>Tobogã Inflável</h3><p>Escorregador gigante com temas incríveis. Sucesso garantido!</p></div>
+    <div class="card" style="--c:#1E90FF"><span class="emoji">🤸</span><h3>Cama Elástica</h3><p>Pulos, risadas e muita diversão com proteção lateral.</p></div>
+    <div class="card" style="--c:#FF8C00"><span class="emoji">🚂</span><h3>Trenzinho</h3><p>Passeio divertido para os pequenos em festas e eventos.</p></div>
+    <div class="card" style="--c:#FF4FA3"><span class="emoji">🔴</span><h3>Piscina de Bolinhas</h3><p>Bolinhas coloridas para brincar à vontade.</p></div>
+    <div class="card" style="--c:#FFD400"><span class="emoji">🍿</span><h3>Máquina de Pipoca</h3><p>Pipoca fresquinha na hora da festa, direto na sua porta.</p></div>
+    <div class="card" style="--c:#9B59B6"><span class="emoji">🍭</span><h3>Algodão Doce</h3><p>O gostinho de infância que agrada crianças e adultos.</p></div>
+    <div class="card" style="--c:#4CAF50"><span class="emoji">🎈</span><h3>Decoração com Balões</h3><p>Arranjos e colunas de balões para deixar a festa linda.</p></div>
+  </div>
+</section>
+
+<!-- CARRINHOS COM FOTOS REAIS -->
+<section class="carrinhos" id="carrinhos">
+  <div class="titulo">
+    <h2>Carrinhos & Motos Elétricos 🚗</h2>
+    <p>Novidade! Passeio de carrinhos elétricos, motos e patinetes para as crianças</p>
+    <div class="traco"></div>
+  </div>
+  <div class="grade-carros">
+    <div class="card-carro">
+      <img src="lambo.jpg" alt="Carrinho Lamborghini">
+      <div class="card-carro-info">
+        <h3>🏎️ Carrinho Esportivo</h3>
+        <p>Lamborghini branca de luxo. As crianças vão se sentir pilotos de verdade!</p>
+        <span class="tag">MAIS PEDIDO</span>
+      </div>
+    </div>
+    <div class="card-carro">
+      <img src="jeep.jpg" alt="Jeep com crianças">
+      <div class="card-carro-info">
+        <h3>🚙 Jeep 4x4 Elétrico</h3>
+        <p>Jeep branco com faróis de LED. Cabe até 2 crianças com muito conforto!</p>
+        <span class="tag">2 LUGARES</span>
+      </div>
+    </div>
+    <div class="card-carro">
+      <img src="carrinhos.jpg" alt="Motos elétricas">
+      <div class="card-carro-info">
+        <h3>🏍️ Motos Elétricas</h3>
+        <p>Motos estilo cross e custom com luzes LED. Aventura garantida!</p>
+        <span class="tag">RADICAL</span>
+      </div>
+    </div>
+    <div class="card-carro">
+      <img src="patinetes.jpg" alt="Patinetes elétricos">
+      <div class="card-carro-info">
+        <h3>🛴 Patinetes Elétricos</h3>
+        <p>Passeio moderno e divertido para crianças e adolescentes.</p>
+        <span class="tag">NOVIDADE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como" id="como">
+  <div class="titulo">
+    <h2>Como Funciona 🤔</h2>
+    <p>Simples assim: você escolhe, a gente leva!</p>
+    <div class="traco"></div>
+  </div>
+  <div class="passos">
+    <div class="passo"><div class="num" style="background:#FF3B3B">1</div><h3>Escolha as atrações</h3><p>Veja nosso catálogo e monte a festa ideal.</p></div>
+    <div class="passo"><div class="num" style="background:#FF8C00">2</div><h3>Chame no WhatsApp</h3><p>Informe data, horário e local do evento.</p></div>
+    <div class="passo"><div class="num" style="background:#4CAF50">3</div><h3>A gente entrega e monta</h3><p>Chegamos com antecedência e montamos tudo.</p></div>
+    <div class="passo"><div class="num" style="background:#1E90FF">4</div><h3>É só brincar! 🎉</h3><p>Festa animada e crianças felizes. Depois buscamos tudo.</p></div>
+  </div>
+</section>
+
+<!-- PACOTES -->
+<section class="pacotes" id="pacotes">
+  <div class="titulo">
+    <h2>Pacotes de Festa 🎁</h2>
+    <p>Valores de exemplo — chame no WhatsApp para orçamento personalizado!</p>
+    <div class="traco"></div>
+  </div>
+  <div class="grade">
+    <div class="pacote">
+      <h3>🎈 Pacote Alegria</h3>
+      <div class="preco">R$ 150<small>/4h</small></div>
+      <ul><li>1 Castelo Inflável</li><li>Montagem inclusa</li><li>Até 15 crianças</li></ul>
+      <a class="btn btn-whats" href="https://wa.me/5575988048535?text=Quero o Pacote Alegria 🎈">Quero esse!</a>
+    </div>
+    <div class="pacote destaque">
+      <span class="selo">⭐ MAIS PEDIDO</span>
+      <h3>🎪 Pacote Diversão Total</h3>
+      <div class="preco">R$ 280<small>/4h</small></div>
+      <ul><li>Castelo + Tobogã</li><li>Piscina de Bolinhas</li><li>Máquina de Pipoca 🍿</li><li>Montagem inclusa</li></ul>
+      <a class="btn btn-whats" href="https://wa.me/5575988048535?text=Quero o Pacote Diversão Total 🎪">Quero esse!</a>
+    </div>
+    <div class="pacote">
+      <h3>👑 Pacote Festa Completa</h3>
+      <div class="preco">R$ 420<small>/5h</small></div>
+      <ul><li>Todas as atrações</li><li>Pipoca + Algodão Doce</li><li>Carrinhos elétricos 🚗</li><li>Monitor incluso</li></ul>
+      <a class="btn btn-whats" href="https://wa.me/5575988048535?text=Quero o Pacote Festa Completa 👑">Quero esse!</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA COM FOTOS REAIS -->
+<section class="galeria" id="galeria">
+  <div class="titulo">
+    <h2>Nossas Festas 📸</h2>
+    <p>Momentos reais de muita diversão com a Jump Happy</p>
+    <div class="traco"></div>
+  </div>
+  <div class="fotos">
+    <div class="foto">
+      <img src="castelo-azul.jpg" alt="Castelo inflável azul">
+      <div class="overlay">🏰 Castelo Colorido</div>
+    </div>
+    <div class="foto">
+      <img src="toboga-tigrao.jpg" alt="Tobogã do Tigrão">
+      <div class="overlay">🐯 Tobogã do Tigrão</div>
+    </div>
+    <div class="foto">
+      <img src="castelo-jacare.jpg" alt="Castelo do Jacaré">
+      <div class="overlay">🐊 Castelo do Jacaré</div>
+    </div>
+    <div class="foto">
+      <img src="pipoca.jpg" alt="Bar de pipoca">
+      <div class="overlay">🍿 Bar de Pipoca</div>
+    </div>
+    <div class="foto">
+      <img src="lambo.jpg" alt="Carrinho Lamborghini">
+      <div class="overlay">🏎️ Carrinho Esportivo</div>
+    </div>
+    <div class="foto">
+      <img src="jeep.jpg" alt="Jeep com crianças">
+      <div class="overlay">🚙 Jeep da Alegria</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depo">
+  <div class="titulo">
+    <h2>Quem Contratou, Aprovou! 💖</h2>
+    <div class="traco"></div>
+  </div>
+  <div class="grade">
+    <div class="card" style="--c:#FFD400"><div class="estrelas">★★★★★</div><p>"O castelo inflável foi o maior sucesso! As crianças não quiseram parar de brincar. Pontual e muito atencioso."</p><div class="autor">— Ana Paula</div></div>
+    <div class="card" style="--c:#4CAF50"><div class="estrelas">★★★★★</div><p>"Contratei o pacote com tobogã e pipoca. Chegaram cedo, montaram tudo e a festa ficou perfeita!"</p><div class="autor">— Marcos Vinícius</div></div>
+    <div class="card" style="--c:#FF4FA3"><div class="estrelas">★★★★★</div><p>"Os carrinhos elétricos foram a sensação da festa! Preço justo e equipamentos novos. Recomendo demais a Jump Happy!"</p><div class="autor">— Juliana Ferreira</div></div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="titulo">
+    <h2>Bora Fazer a Festa? 🥳</h2>
+    <div class="traco"></div>
+  </div>
+  <p>Chama no WhatsApp e garanta sua data — finais de semana esgotam rápido!</p>
+  <a class="whats-grande" href="https://wa.me/5575988048535?text=Olá! Quero um orçamento para minha festa 🎉">
+    💬 (75) 98804-8535
+  </a>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <div style="font-size:1.3rem;font-weight:bold;color:#FFD400;margin-bottom:10px">🎪 JUMP HAPPY</div>
+  <div class="redes">
+    <a href="https://wa.me/5575988048535" title="WhatsApp">💬</a>
+    <a href="#" title="Instagram">📸</a>
+    <a href="#" title="Facebook">👍</a>
+  </div>
+  <p>📍 Atendemos toda a região • ⏰ Seg a Dom, 8h às 22h</p>
+  <p style="margin-top:12px;opacity:.7">© 2026 Jump Happy — Diversão que salta aos olhos! 🎈</p>
+</footer>
+
+<!-- BOTÃO FLUTUANTE -->
+<a class="whats-flutuante" href="https://wa.me/5575988048535?text=Olá! Quero um orçamento 🎈" title="Fale conosco">💬</a>
+
+<script>
+document.querySelectorAll('.menu a').forEach(a =>
+  a.addEventListener('click', () => document.querySelector('.menu').classList.remove('aberto')));
+</script>
+</body>
+</html>
