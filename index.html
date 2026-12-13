@@ -3,419 +3,422 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jump Happy 🎪 | Diversão que Salta aos Olhos!</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<title>Jump Happy | Aluguel de Brinquedos e Diversão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --primary:#FF3B3B;--secondary:#1E90FF;--accent:#FFD400;
-  --dark:#0a0a1a;--light:#fff;--gradient:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
-  --gradient2:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
-  --gradient3:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);
+/* ===== RESET E VARIÁVEIS HARMÔNICAS ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #2563eb;      /* Azul confiável */
+  --primary-dark: #1d4ed8;
+  --accent: #f59e0b;       /* Amarelo/Laranja divertido */
+  --accent-hover: #d97706;
+  --bg-light: #f8fafc;     /* Fundo suave */
+  --bg-white: #ffffff;
+  --text-dark: #1e293b;    /* Texto escuro suave */
+  --text-gray: #64748b;    /* Texto secundário */
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --radius: 16px;
+  --radius-btn: 50px;
 }
-html{scroll-behavior:smooth}
-body{font-family:'Poppins',sans-serif;background:#0a0a1a;color:#fff;overflow-x:hidden}
 
-/* NAVBAR GLASSMORPHISM */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;
-  background:rgba(10,10,26,.85);backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(255,255,255,.1);
-  padding:15px 5%;display:flex;justify-content:space-between;align-items:center;
-  transition:.3s}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo img{width:50px;height:50px;border-radius:50%;border:2px solid var(--accent);
-  box-shadow:0 0 20px rgba(255,212,0,.5)}
-.logo-text{font-family:'Fredoka One';font-size:1.5rem;color:#fff}
-.logo-text span{color:var(--accent)}
-.menu{display:flex;gap:8px;list-style:none}
-.menu a{text-decoration:none;color:rgba(255,255,255,.8);font-weight:500;padding:10px 18px;
-  border-radius:30px;transition:.3s;font-size:.95rem}
-.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
-.btn-nav{background:var(--primary)!important;color:#fff!important;font-weight:600!important}
-.btn-nav:hover{background:#ff5555!important;transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,59,59,.4)}
-.hamburger{display:none;font-size:1.8rem;background:none;border:none;cursor:pointer;color:#fff}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
 
-/* HERO COM VIDEO/GRADIENTE ANIMADO */
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;
-  position:relative;overflow:hidden;padding:100px 5% 80px;
-  background:linear-gradient(-45deg,#ee7752,#e73c7e,#23a6d5,#23d5ab);
-  background-size:400% 400%;animation:gradient 15s ease infinite}
-@keyframes gradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.hero::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at 20% 50%,rgba(255,212,0,.3) 0%,transparent 50%),
-             radial-gradient(circle at 80% 50%,rgba(255,59,59,.3) 0%,transparent 50%)}
-.hero-content{position:relative;z-index:2;text-align:center;max-width:900px}
-.hero-logo{width:200px;height:200px;margin:0 auto 30px;border-radius:50%;overflow:hidden;
-  border:5px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 80px rgba(255,212,0,.6);
-  animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(5deg)}}
-.hero-logo img{width:100%;height:100%;object-fit:cover}
-.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:20px;
-  text-shadow:0 10px 40px rgba(0,0,0,.5)}
-.hero h1 em{color:var(--accent);font-style:normal;font-family:'Fredoka One'}
-.hero p{font-size:1.3rem;opacity:.95;margin-bottom:35px;max-width:700px;margin-left:auto;margin-right:auto}
-.hero-btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.1rem;
-  padding:18px 40px;border-radius:50px;transition:.4s;border:none;cursor:pointer;
-  box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.btn:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.btn-whats{background:#25D366;color:#fff}
-.btn-claro{background:#fff;color:#0a0a1a}
-.btn-primary{background:var(--primary);color:#fff}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
 
-/* SEÇÕES */
-section{padding:100px 5%;position:relative}
-.section-title{text-align:center;margin-bottom:70px}
-.section-title h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;margin-bottom:15px;
-  background:linear-gradient(135deg,#fff 0%,#a0a0a0 100%);-webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;background-clip:text}
-.section-title p{color:rgba(255,255,255,.7);font-size:1.1rem;max-width:600px;margin:0 auto}
-.section-title .line{width:100px;height:4px;border-radius:2px;margin:20px auto 0;
-  background:linear-gradient(90deg,var(--primary),var(--accent),var(--secondary))}
+/* ===== NAVBAR LIMPA ===== */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 15px 5%;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.logo { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 1.4rem; color: var(--primary); }
+.logo img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
+.logo span { color: var(--accent); }
 
-/* ATRAÇÕES COM CARDS MODERNOS */
-.atracoes{background:linear-gradient(180deg,#0a0a1a 0%,#1a1a2e 100%)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;max-width:1300px;margin:0 auto}
-.card{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);
-  border-radius:24px;padding:35px 25px;text-align:center;transition:.4s;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
-  background:linear-gradient(90deg,var(--c,#FFD400),transparent)}
-.card:hover{transform:translateY(-15px);background:rgba(255,255,255,.1);
-  box-shadow:0 30px 60px rgba(0,0,0,.5);border-color:var(--c,#FFD400)}
-.card .icon{font-size:3.5rem;margin-bottom:15px;display:block;
-  filter:drop-shadow(0 10px 20px rgba(0,0,0,.3))}
-.card h3{font-size:1.3rem;margin-bottom:10px;font-weight:700}
-.card p{color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.6}
+.nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
+.nav-links a { font-weight: 700; font-size: 0.95rem; color: var(--text-dark); transition: 0.3s; }
+.nav-links a:hover { color: var(--primary); }
+.btn-nav {
+  background: var(--primary); color: #fff !important;
+  padding: 10px 24px; border-radius: var(--radius-btn);
+  transition: 0.3s;
+}
+.btn-nav:hover { background: var(--primary-dark); transform: translateY(-2px); }
+.menu-toggle { display: none; font-size: 1.5rem; background: none; border: none; cursor: pointer; color: var(--text-dark); }
 
-/* CARRINHOS COM FOTOS REAIS */
-.carrinhos{background:#0a0a1a;position:relative}
-.carrinhos::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at 10% 20%,rgba(255,59,59,.15) 0%,transparent 50%),
-             radial-gradient(circle at 90% 80%,rgba(30,144,255,.15) 0%,transparent 50%)}
-.grid-carros{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;max-width:1300px;margin:0 auto;position:relative;z-index:2}
-.card-carro{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border-radius:24px;overflow:hidden;
-  border:1px solid rgba(255,255,255,.1);transition:.5s;position:relative}
-.card-carro:hover{transform:translateY(-15px) scale(1.02);border-color:var(--accent);
-  box-shadow:0 40px 80px rgba(0,0,0,.6)}
-.card-carro img{width:100%;height:280px;object-fit:cover;transition:.5s}
-.card-carro:hover img{transform:scale(1.1)}
-.card-carro-info{padding:25px}
-.card-carro-info h3{font-size:1.4rem;margin-bottom:10px;color:var(--accent);font-weight:700}
-.card-carro-info p{color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.6;margin-bottom:15px}
-.tag{display:inline-block;background:var(--gradient2);color:#fff;padding:6px 16px;border-radius:20px;
-  font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+/* ===== HERO HARMÔNICO ===== */
+.hero {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  padding: 100px 5% 80px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.hero-logo-wrap {
+  width: 140px; height: 140px; margin-bottom: 30px;
+  border-radius: 50%; overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: var(--shadow-lg);
+}
+.hero-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900;
+  color: var(--text-dark); margin-bottom: 20px; line-height: 1.2;
+}
+.hero h1 span { color: var(--primary); }
+.hero p {
+  font-size: 1.15rem; color: var(--text-gray);
+  max-width: 650px; margin: 0 auto 40px;
+}
+.hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 32px; border-radius: var(--radius-btn);
+  font-weight: 800; font-size: 1rem; transition: 0.3s;
+  border: none; cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-3px); }
+.btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+.btn-outline:hover { background: var(--primary); color: #fff; transform: translateY(-3px); }
 
-/* COMO FUNCIONA */
-.como{background:linear-gradient(180deg,#1a1a2e 0%,#0a0a1a 100%)}
-.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;max-width:1100px;margin:0 auto}
-.passo{text-align:center;padding:30px 20px;position:relative}
-.passo .num{width:90px;height:90px;line-height:90px;border-radius:50%;margin:0 auto 20px;
-  font-family:'Fredoka One';font-size:2.5rem;color:#fff;
-  box-shadow:0 15px 40px rgba(0,0,0,.4);position:relative}
-.passo .num::after{content:"";position:absolute;inset:-5px;border-radius:50%;
-  border:2px dashed rgba(255,255,255,.3);animation:rotate 10s linear infinite}
-@keyframes rotate{to{transform:rotate(360deg)}}
-.passo h3{font-size:1.3rem;margin-bottom:10px;font-weight:700}
-.passo p{color:rgba(255,255,255,.7);font-size:.95rem}
+/* ===== SEÇÕES GERAIS ===== */
+section { padding: 80px 5%; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-header h2 { font-size: 2.2rem; font-weight: 900; color: var(--text-dark); margin-bottom: 10px; }
+.section-header p { color: var(--text-gray); font-size: 1.1rem; }
+.section-header .divider {
+  width: 60px; height: 4px; background: var(--accent);
+  border-radius: 2px; margin: 15px auto 0;
+}
 
-/* PACOTES */
-.pacotes{background:#0a0a1a}
-.grid-pacotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;max-width:1200px;margin:0 auto}
-.pacote{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border-radius:28px;padding:40px 30px;
-  text-align:center;border:1px solid rgba(255,255,255,.1);transition:.4s;position:relative}
-.pacote:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
-.pacote.destaque{background:linear-gradient(135deg,rgba(255,212,0,.1),rgba(255,59,59,.1));
-  border:2px solid var(--accent);transform:scale(1.05)}
-.pacote.destaque:hover{transform:scale(1.05) translateY(-10px)}
-.selo{position:absolute;top:-15px;left:50%;transform:translateX(-50%);
-  background:var(--gradient2);color:#fff;padding:8px 24px;border-radius:25px;
-  font-weight:700;font-size:.85rem;box-shadow:0 10px 30px rgba(245,87,108,.5)}
-.pacote h3{font-size:1.5rem;margin-bottom:15px;font-weight:700}
-.pacote .preco{font-family:'Fredoka One';font-size:3.5rem;color:var(--accent);margin:15px 0}
-.pacote .preco small{font-size:1rem;color:rgba(255,255,255,.5);font-family:'Poppins'}
-.pacote ul{list-style:none;text-align:left;margin:25px 0}
-.pacote li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:1rem}
-.pacote li::before{content:"✓ ";color:#25D366;font-weight:bold;margin-right:8px}
-.pacote .btn{width:100%;justify-content:center;margin-top:10px}
+/* ===== ATRAÇÕES (CARDS LIMPOS) ===== */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+.card {
+  background: var(--bg-white);
+  padding: 35px 25px; border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: 0.3s;
+  border: 1px solid #f1f5f9;
+}
+.card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+.card-icon { font-size: 3rem; margin-bottom: 15px; }
+.card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; color: var(--text-dark); }
+.card p { color: var(--text-gray); font-size: 0.95rem; }
 
-/* GALERIA COM FOTOS REAIS */
-.galeria{background:linear-gradient(180deg,#0a0a1a 0%,#1a1a2e 100%)}
-.grid-fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1300px;margin:0 auto}
-.foto{border-radius:20px;overflow:hidden;position:relative;cursor:pointer;
-  aspect-ratio:4/3;box-shadow:0 15px 40px rgba(0,0,0,.5);transition:.5s}
-.foto:hover{transform:scale(1.05);box-shadow:0 25px 60px rgba(0,0,0,.7)}
-.foto img{width:100%;height:100%;object-fit:cover;transition:.6s}
-.foto:hover img{transform:scale(1.15)}
-.foto .overlay{position:absolute;inset:0;
-  background:linear-gradient(transparent 40%,rgba(0,0,0,.9));
-  display:flex;align-items:flex-end;padding:25px;color:#fff;font-weight:700;font-size:1.1rem;
-  opacity:0;transition:.4s}
-.foto:hover .overlay{opacity:1}
+/* ===== CARRINHOS (FOTOS REAIS) ===== */
+.bg-dark { background: #0f172a; color: #fff; }
+.bg-dark .section-header h2 { color: #fff; }
+.bg-dark .section-header p { color: #94a3b8; }
+.grid-cars { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+.car-card {
+  background: #1e293b; border-radius: var(--radius); overflow: hidden;
+  transition: 0.4s; border: 1px solid #334155;
+}
+.car-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); border-color: var(--accent); }
+.car-card img { width: 100%; height: 220px; object-fit: cover; transition: 0.5s; }
+.car-card:hover img { transform: scale(1.05); }
+.car-info { padding: 25px; }
+.car-info h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; color: #fff; }
+.car-info p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 15px; }
+.tag {
+  display: inline-block; background: rgba(245, 158, 11, 0.2); color: var(--accent);
+  padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
+}
 
-/* DEPOIMENTOS */
-.depoimentos{background:#1a1a2e}
-.grid-depo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;max-width:1200px;margin:0 auto}
-.depo{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border-radius:24px;padding:35px 25px;
-  border:1px solid rgba(255,255,255,.1);transition:.4s}
-.depo:hover{transform:translateY(-10px);border-color:var(--accent)}
-.depo .stars{color:var(--accent);font-size:1.3rem;margin-bottom:15px;letter-spacing:3px}
-.depo p{color:rgba(255,255,255,.8);font-style:italic;line-height:1.7;margin-bottom:20px}
-.depo .autor{font-weight:700;color:var(--accent)}
+/* ===== PACOTES ===== */
+.grid-pacotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
+.pacote {
+  background: var(--bg-white); border-radius: var(--radius); padding: 40px 30px;
+  text-align: center; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0;
+  transition: 0.3s; position: relative;
+}
+.pacote:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.pacote.featured { border: 2px solid var(--accent); transform: scale(1.03); }
+.pacote.featured:hover { transform: scale(1.03) translateY(-8px); }
+.badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: #fff; padding: 6px 20px; border-radius: 20px;
+  font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
+}
+.pacote h3 { font-size: 1.4rem; font-weight: 800; color: var(--text-dark); margin-bottom: 15px; }
+.price { font-size: 3rem; font-weight: 900; color: var(--primary); line-height: 1; margin-bottom: 5px; }
+.price small { font-size: 1rem; color: var(--text-gray); font-weight: 600; }
+.pacote ul { list-style: none; margin: 25px 0; text-align: left; }
+.pacote li { padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: var(--text-dark); font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.pacote li::before { content: "✓"; color: var(--primary); font-weight: 900; }
+.pacote .btn { width: 100%; justify-content: center; margin-top: 10px; }
 
-/* CONTATO */
-.contato{background:linear-gradient(135deg,var(--primary),var(--gradient2));
-  text-align:center;position:relative;overflow:hidden}
-.contato::before{content:"🎉";position:absolute;font-size:20rem;opacity:.1;top:-50px;right:-50px;
-  animation:float 4s ease-in-out infinite}
-.contato h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;margin-bottom:20px}
-.contato p{font-size:1.3rem;margin-bottom:35px;opacity:.95}
-.whats-big{display:inline-flex;align-items:center;gap:15px;background:#25D366;color:#fff;
-  font-size:1.4rem;font-weight:700;padding:25px 50px;border-radius:60px;text-decoration:none;
-  box-shadow:0 15px 40px rgba(0,0,0,.4);transition:.4s;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%{box-shadow:0 0 0 30px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-.whats-big:hover{transform:translateY(-8px) scale(1.05)}
+/* ===== GALERIA HARMÔNICA ===== */
+.grid-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+.gallery-item {
+  border-radius: var(--radius); overflow: hidden;
+  aspect-ratio: 4/3; position: relative;
+  box-shadow: var(--shadow-sm); transition: 0.4s;
+}
+.gallery-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  padding: 20px; color: #fff; font-weight: 800; font-size: 1.1rem;
+  opacity: 0; transition: 0.3s;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
 
-/* RODAPÉ */
-footer{background:#050510;padding:50px 5% 30px;text-align:center}
-.footer-logo{font-family:'Fredoka One';font-size:2rem;color:var(--accent);margin-bottom:20px}
-.social{display:flex;justify-content:center;gap:20px;margin:25px 0}
-.social a{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);
-  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
-  transition:.3s;text-decoration:none}
-.social a:hover{background:var(--accent);transform:translateY(-5px) scale(1.1)}
-footer p{color:rgba(255,255,255,.5);font-size:.9rem;margin:8px 0}
+/* ===== CTA FINAL ===== */
+.cta {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff; text-align: center; padding: 80px 5%;
+}
+.cta h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 15px; }
+.cta p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 35px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.btn-whats-big {
+  background: #25D366; color: #fff; font-size: 1.2rem; padding: 20px 45px;
+  border-radius: var(--radius-btn); font-weight: 800;
+  display: inline-flex; align-items: center; gap: 10px;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); transition: 0.3s;
+}
+.btn-whats-big:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5); }
 
-/* WHATSAPP FLUTUANTE */
-.whats-float{position:fixed;bottom:25px;right:25px;background:#25D366;color:#fff;font-size:2rem;
-  width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  text-decoration:none;box-shadow:0 10px 30px rgba(37,211,102,.6);z-index:999;
-  animation:pulse 2s infinite;transition:.3s}
-.whats-float:hover{transform:scale(1.15)}
+/* ===== FOOTER ===== */
+footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 50px 5% 30px; }
+.footer-logo { font-size: 1.5rem; font-weight: 900; color: #fff; margin-bottom: 20px; }
+.footer-logo span { color: var(--accent); }
+.social { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+.social a {
+  width: 45px; height: 45px; border-radius: 50%; background: #1e293b;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; transition: 0.3s;
+}
+.social a:hover { background: var(--accent); color: #fff; transform: translateY(-3px); }
+footer p { font-size: 0.9rem; }
 
-/* REVEAL ANIMATION */
-.reveal{opacity:0;transform:translateY(50px);transition:.8s}
-.reveal.active{opacity:1;transform:none}
+/* ===== WHATSAPP FLUTUANTE ===== */
+.whats-float {
+  position: fixed; bottom: 25px; right: 25px;
+  background: #25D366; color: #fff;
+  width: 60px; height: 60px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; text-decoration: none;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+  z-index: 999; transition: 0.3s;
+}
+.whats-float:hover { transform: scale(1.1); }
 
-/* RESPONSIVO */
-@media(max-width:768px){
-  .menu{position:fixed;top:70px;right:-100%;flex-direction:column;background:rgba(10,10,26,.98);
-    backdrop-filter:blur(20px);width:80%;height:100vh;padding:30px;gap:10px;transition:.4s;
-    border-left:1px solid rgba(255,255,255,.1)}
-  .menu.open{right:0}
-  .hamburger{display:block}
-  .pacote.destaque{transform:none}
-  .hero h1{font-size:2.2rem}
-  .whats-big{font-size:1.1rem;padding:18px 35px}
-  .hero-logo{width:150px;height:150px}
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: fixed; top: 70px; right: -100%;
+    background: #fff; width: 80%; height: calc(100vh - 70px);
+    flex-direction: column; padding: 40px 30px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1); transition: 0.4s;
+  }
+  .nav-links.active { right: 0; }
+  .pacote.featured { transform: none; }
+  .pacote.featured:hover { transform: translateY(-8px); }
 }
 </style>
 </head>
 <body>
 
 <!-- NAVBAR -->
-<nav>
-  <a href="#inicio" class="logo">
+<nav class="navbar">
+  <a href="#" class="logo">
     <img src="logo.png" alt="Jump Happy">
-    <div class="logo-text">JUMP <span>HAPPY</span></div>
+    Jump <span>Happy</span>
   </a>
-  <button class="hamburger" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
-  <ul class="menu">
+  <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</button>
+  <ul class="nav-links">
     <li><a href="#atracoes">Atrações</a></li>
     <li><a href="#carrinhos">Carrinhos</a></li>
     <li><a href="#pacotes">Pacotes</a></li>
     <li><a href="#galeria">Galeria</a></li>
-    <li><a class="btn-nav" href="https://wa.me/5575988048535?text=Olá! Quero um orçamento 🎉">📲 Orçamento</a></li>
+    <li><a href="#contato" class="btn-nav">Orçamento</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
-<header class="hero" id="inicio">
-  <div class="hero-content">
-    <div class="hero-logo">
-      <img src="logo.png" alt="Jump Happy">
-    </div>
-    <h1>A festa mais <em>divertida</em><br>da sua cidade! 🎈</h1>
-    <p>Castelos infláveis, tobogãs, carrinhos elétricos, motos, patinetes, cama elástica, pipoca e algodão doce. Levamos a alegria até você!</p>
-    <div class="hero-btns">
-      <a class="btn btn-whats" href="https://wa.me/5575988048535?text=Olá! Quero um orçamento 🎈">💬 Chamar no WhatsApp</a>
-      <a class="btn btn-claro" href="#atracoes">🎪 Ver Atrações</a>
-    </div>
+<header class="hero">
+  <div class="hero-logo-wrap">
+    <img src="logo.png" alt="Jump Happy Logo">
+  </div>
+  <h1>Diversão que <span>salta aos olhos</span>!</h1>
+  <p>Castelos infláveis, carrinhos elétricos, tobogãs e muito mais. Levamos a melhor festa da sua cidade direto para o seu evento.</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/5575988048535?text=Olá! Gostaria de um orçamento." class="btn btn-primary">💬 Chamar no WhatsApp</a>
+    <a href="#atracoes" class="btn btn-outline">Ver Atrações</a>
   </div>
 </header>
 
 <!-- ATRAÇÕES -->
-<section class="atracoes" id="atracoes">
-  <div class="section-title reveal">
-    <h2>Nossas Atrações 🎠</h2>
-    <p>Tudo que a festa precisa para virar a mais divertida da região!</p>
-    <div class="line"></div>
+<section id="atracoes">
+  <div class="section-header">
+    <h2>Nossas Atrações</h2>
+    <p>Tudo para a alegria da criançada (e dos adultos também!)</p>
+    <div class="divider"></div>
   </div>
   <div class="grid">
-    <div class="card reveal" style="--c:#FF3B3B"><span class="icon">🏰</span><h3>Castelo Inflável</h3><p>Pula-pula colorido e seguro para a criançada gastar energia.</p></div>
-    <div class="card reveal" style="--c:#4CAF50"><span class="icon">🛝</span><h3>Tobogã Inflável</h3><p>Escorregador gigante com temas incríveis. Sucesso garantido!</p></div>
-    <div class="card reveal" style="--c:#1E90FF"><span class="icon">🤸</span><h3>Cama Elástica</h3><p>Pulos, risadas e muita diversão com proteção lateral.</p></div>
-    <div class="card reveal" style="--c:#FF8C00"><span class="icon">🚂</span><h3>Trenzinho</h3><p>Passeio divertido para os pequenos em festas e eventos.</p></div>
-    <div class="card reveal" style="--c:#FF4FA3"><span class="icon">🔴</span><h3>Piscina de Bolinhas</h3><p>Bolinhas coloridas para brincar à vontade.</p></div>
-    <div class="card reveal" style="--c:#FFD400"><span class="icon">🍿</span><h3>Máquina de Pipoca</h3><p>Pipoca fresquinha na hora da festa, direto na sua porta.</p></div>
-    <div class="card reveal" style="--c:#9B59B6"><span class="icon">🍭</span><h3>Algodão Doce</h3><p>O gostinho de infância que agrada crianças e adultos.</p></div>
-    <div class="card reveal" style="--c:#4CAF50"><span class="icon">🎈</span><h3>Decoração com Balões</h3><p>Arranjos e colunas de balões para deixar a festa linda.</p></div>
+    <div class="card"><div class="card-icon">🏰</div><h3>Castelo Inflável</h3><p>Seguro, colorido e higienizado para horas de pulos.</p></div>
+    <div class="card"><div class="card-icon">🛝</div><h3>Tobogã Gigante</h3><p>Escorregadores temáticos que são a atração principal.</p></div>
+    <div class="card"><div class="card-icon">🤸</div><h3>Cama Elástica</h3><p>Diversão garantida com redes de proteção total.</p></div>
+    <div class="card"><div class="card-icon">🚂</div><h3>Trenzinho</h3><p>Passeio tranquilo e divertido para os menores.</p></div>
+    <div class="card"><div class="card-icon">🍿</div><h3>Pipoca & Algodão</h3><p>O sabor clássico de festa, feito na hora.</p></div>
+    <div class="card"><div class="card-icon">🎈</div><h3>Decoração</h3><p>Arranjos de balões para deixar o ambiente mágico.</p></div>
   </div>
 </section>
 
-<!-- CARRINHOS COM FOTOS REAIS -->
-<section class="carrinhos" id="carrinhos">
-  <div class="section-title reveal">
-    <h2>Carrinhos & Motos Elétricos 🚗</h2>
-    <p>Novidade! Passeio de carrinhos elétricos, motos e patinetes para as crianças</p>
-    <div class="line"></div>
+<!-- CARRINHOS (FOTOS REAIS) -->
+<section id="carrinhos" class="bg-dark">
+  <div class="section-header">
+    <h2>Carrinhos e Motos Elétricas</h2>
+    <p>A novidade que as crianças mais pedem. Passeio com segurança e muita emoção.</p>
+    <div class="divider"></div>
   </div>
-  <div class="grid-carros">
-    <div class="card-carro reveal">
-      <img src="lambo.jpg" alt="Carrinho Lamborghini">
-      <div class="card-carro-info">
-        <h3>🏎️ Carrinho Esportivo</h3>
-        <p>Lamborghini branca de luxo. As crianças vão se sentir pilotos de verdade!</p>
-        <span class="tag">Mais Pedido</span>
+  <div class="grid-cars">
+    <div class="car-card">
+      <img src="lambo.jpg" alt="Carrinho Esportivo">
+      <div class="car-info">
+        <h3>Carrinho Esportivo</h3>
+        <p>Design moderno, luzes e muito estilo para os pequenos pilotos.</p>
+        <span class="tag">Favorito</span>
       </div>
     </div>
-    <div class="card-carro reveal">
-      <img src="jeep.jpg" alt="Jeep com crianças">
-      <div class="card-carro-info">
-        <h3>🚙 Jeep 4x4 Elétrico</h3>
-        <p>Jeep branco com faróis de LED. Cabe até 2 crianças com muito conforto!</p>
+    <div class="car-card">
+      <img src="jeep.jpg" alt="Jeep Elétrico">
+      <div class="car-info">
+        <h3>Jeep 4x4 (2 Lugares)</h3>
+        <p>Conforto para levar um amigo. Faróis de LED e suspensão real.</p>
         <span class="tag">2 Lugares</span>
       </div>
     </div>
-    <div class="card-carro reveal">
-      <img src="carrinhos.jpg" alt="Motos elétricas">
-      <div class="card-carro-info">
-        <h3>🏍️ Motos Elétricas</h3>
-        <p>Motos estilo cross e custom com luzes LED. Aventura garantida!</p>
+    <div class="car-card">
+      <img src="carrinhos.jpg" alt="Motos Elétricas">
+      <div class="car-info">
+        <h3>Motos Cross</h3>
+        <p>Para quem gosta de aventura. Estabilidade e segurança total.</p>
         <span class="tag">Radical</span>
       </div>
     </div>
-    <div class="card-carro reveal">
-      <img src="patinetes.jpg" alt="Patinetes elétricos">
-      <div class="card-carro-info">
-        <h3>🛴 Patinetes Elétricos</h3>
-        <p>Passeio moderno e divertido para crianças e adolescentes.</p>
+    <div class="car-card">
+      <img src="patinetes.jpg" alt="Patinetes">
+      <div class="car-info">
+        <h3>Patinetes Elétricos</h3>
+        <p>Modernos e ágeis. Perfeitos para crianças e adolescentes.</p>
         <span class="tag">Novidade</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- COMO FUNCIONA -->
-<section class="como" id="como">
-  <div class="section-title reveal">
-    <h2>Como Funciona 🤔</h2>
-    <p>Simples assim: você escolhe, a gente leva!</p>
-    <div class="line"></div>
-  </div>
-  <div class="passos">
-    <div class="passo reveal"><div class="num" style="background:linear-gradient(135deg,#FF3B3B,#FF8C00)">1</div><h3>Escolha as atrações</h3><p>Veja nosso catálogo e monte a festa ideal.</p></div>
-    <div class="passo reveal"><div class="num" style="background:linear-gradient(135deg,#FF8C00,#FFD400)">2</div><h3>Chame no WhatsApp</h3><p>Informe data, horário e local do evento.</p></div>
-    <div class="passo reveal"><div class="num" style="background:linear-gradient(135deg,#4CAF50,#1E90FF)">3</div><h3>A gente entrega e monta</h3><p>Chegamos com antecedência e montamos tudo.</p></div>
-    <div class="passo reveal"><div class="num" style="background:linear-gradient(135deg,#1E90FF,#9B59B6)">4</div><h3>É só brincar! 🎉</h3><p>Festa animada e crianças felizes. Depois buscamos tudo.</p></div>
-  </div>
-</section>
-
 <!-- PACOTES -->
-<section class="pacotes" id="pacotes">
-  <div class="section-title reveal">
-    <h2>Pacotes de Festa 🎁</h2>
-    <p>Valores de exemplo — chame no WhatsApp para orçamento personalizado!</p>
-    <div class="line"></div>
+<section id="pacotes">
+  <div class="section-header">
+    <h2>Pacotes de Festa</h2>
+    <p>Escolha o ideal para o seu evento. Valores sujeitos a alteração.</p>
+    <div class="divider"></div>
   </div>
   <div class="grid-pacotes">
-    <div class="pacote reveal">
-      <h3>🎈 Pacote Alegria</h3>
-      <div class="preco">R$ 150<small>/4h</small></div>
-      <ul><li>1 Castelo Inflável</li><li>Montagem inclusa</li><li>Até 15 crianças</li></ul>
-      <a class="btn btn-whats" href="https://wa.me/5575988048535?text=Quero o Pacote Alegria 🎈">Quero esse!</a>
+    <div class="pacote">
+      <h3>Básico</h3>
+      <div class="price">R$ 150<small>/4h</small></div>
+      <ul>
+        <li>1 Castelo Inflável</li>
+        <li>Entrega e Montagem</li>
+        <li>Monitor durante o evento</li>
+      </ul>
+      <a href="https://wa.me/5575988048535?text=Quero o Pacote Básico" class="btn btn-outline">Escolher</a>
     </div>
-    <div class="pacote destaque reveal">
-      <span class="selo">⭐ Mais Pedido</span>
-      <h3>🎪 Pacote Diversão Total</h3>
-      <div class="preco">R$ 280<small>/4h</small></div>
-      <ul><li>Castelo + Tobogã</li><li>Piscina de Bolinhas</li><li>Máquina de Pipoca 🍿</li><li>Montagem inclusa</li></ul>
-      <a class="btn btn-whats" href="https://wa.me/5575988048535?text=Quero o Pacote Diversão Total 🎪">Quero esse!</a>
+    <div class="pacote featured">
+      <div class="badge">Mais Vendido</div>
+      <h3>Diversão Total</h3>
+      <div class="price">R$ 280<small>/4h</small></div>
+      <ul>
+        <li>Castelo + Tobogã</li>
+        <li>Piscina de Bolinhas</li>
+        <li>Máquina de Pipoca</li>
+        <li>Entrega e Montagem</li>
+      </ul>
+      <a href="https://wa.me/5575988048535?text=Quero o Pacote Diversão Total" class="btn btn-primary">Escolher</a>
     </div>
-    <div class="pacote reveal">
-      <h3>👑 Pacote Festa Completa</h3>
-      <div class="preco">R$ 420<small>/5h</small></div>
-      <ul><li>Todas as atrações</li><li>Pipoca + Algodão Doce</li><li>Carrinhos elétricos 🚗</li><li>Monitor incluso</li></ul>
-      <a class="btn btn-whats" href="https://wa.me/5575988048535?text=Quero o Pacote Festa Completa 👑">Quero esse!</a>
+    <div class="pacote">
+      <h3>Premium</h3>
+      <div class="price">R$ 420<small>/5h</small></div>
+      <ul>
+        <li>Todas as atrações infláveis</li>
+        <li>Carrinhos Elétricos</li>
+        <li>Pipoca + Algodão Doce</li>
+        <li>2 Monitores inclusos</li>
+      </ul>
+      <a href="https://wa.me/5575988048535?text=Quero o Pacote Premium" class="btn btn-outline">Escolher</a>
     </div>
   </div>
 </section>
 
-<!-- GALERIA COM FOTOS REAIS -->
-<section class="galeria" id="galeria">
-  <div class="section-title reveal">
-    <h2>Nossas Festas 📸</h2>
-    <p>Momentos reais de muita diversão com a Jump Happy</p>
-    <div class="line"></div>
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="section-header">
+    <h2>Galeria de Eventos</h2>
+    <p>Um pouco da alegria que levamos para cada festa.</p>
+    <div class="divider"></div>
   </div>
-  <div class="grid-fotos">
-    <div class="foto reveal"><img src="castelo-azul.jpg" alt="Castelo inflável"><div class="overlay">🏰 Castelo Colorido</div></div>
-    <div class="foto reveal"><img src="toboga-tigrao.jpg" alt="Tobogã do Tigrão"><div class="overlay">🐯 Tobogã do Tigrão</div></div>
-    <div class="foto reveal"><img src="castelo-jacare.jpg" alt="Castelo do Jacaré"><div class="overlay">🐊 Castelo do Jacaré</div></div>
-    <div class="foto reveal"><img src="pipoca.jpg" alt="Bar de pipoca"><div class="overlay">🍿 Bar de Pipoca</div></div>
-    <div class="foto reveal"><img src="lambo.jpg" alt="Carrinho Lamborghini"><div class="overlay">🏎️ Carrinho Esportivo</div></div>
-    <div class="foto reveal"><img src="jeep.jpg" alt="Jeep com crianças"><div class="overlay">🚙 Jeep da Alegria</div></div>
-  </div>
-</section>
-
-<!-- DEPOIMENTOS -->
-<section class="depoimentos">
-  <div class="section-title reveal">
-    <h2>Quem Contratou, Aprovou! 💖</h2>
-    <div class="line"></div>
-  </div>
-  <div class="grid-depo">
-    <div class="depo reveal"><div class="stars">★★★★★</div><p>"O castelo inflável foi o maior sucesso! As crianças não quiseram parar de brincar. Pontual e muito atencioso."</p><div class="autor">— Ana Paula</div></div>
-    <div class="depo reveal"><div class="stars">★★★★★</div><p>"Contratei o pacote com tobogã e pipoca. Chegaram cedo, montaram tudo e a festa ficou perfeita!"</p><div class="autor">— Marcos Vinícius</div></div>
-    <div class="depo reveal"><div class="stars">★★★★★</div><p>"Os carrinhos elétricos foram a sensação da festa! Preço justo e equipamentos novos. Recomendo demais a Jump Happy!"</p><div class="autor">— Juliana Ferreira</div></div>
+  <div class="grid-gallery">
+    <div class="gallery-item"><img src="castelo-azul.jpg" alt="Castelo"><div class="gallery-overlay">Castelo Inflável</div></div>
+    <div class="gallery-item"><img src="toboga-tigrao.jpg" alt="Tobogã"><div class="gallery-overlay">Tobogã Temático</div></div>
+    <div class="gallery-item"><img src="castelo-jacare.jpg" alt="Jacaré"><div class="gallery-overlay">Castelo do Jacaré</div></div>
+    <div class="gallery-item"><img src="pipoca.jpg" alt="Pipoca"><div class="gallery-overlay">Bar de Pipoca</div></div>
+    <div class="gallery-item"><img src="lambo.jpg" alt="Lambo"><div class="gallery-overlay">Carrinho Esportivo</div></div>
+    <div class="gallery-item"><img src="jeep.jpg" alt="Jeep"><div class="gallery-overlay">Jeep 4x4</div></div>
   </div>
 </section>
 
-<!-- CONTATO -->
-<section class="contato" id="contato">
-  <div class="reveal">
-    <h2>Bora Fazer a Festa? 🥳</h2>
-    <p>Chama no WhatsApp e garanta sua data — finais de semana esgotam rápido!</p>
-    <a class="whats-big" href="https://wa.me/5575988048535?text=Olá! Quero um orçamento para minha festa 🎉">
-      💬 (75) 98804-8535
-    </a>
-  </div>
+<!-- CTA FINAL -->
+<section id="contato" class="cta">
+  <h2>Pronto para a melhor festa?</h2>
+  <p>Não deixe para a última hora. Finais de semana lotam rápido. Chame agora e garanta sua data!</p>
+  <a href="https://wa.me/5575988048535?text=Olá! Quero reservar uma data." class="btn-whats-big">
+    💬 (75) 98804-8535
+  </a>
 </section>
 
-<!-- RODAPÉ -->
+<!-- FOOTER -->
 <footer>
-  <div class="footer-logo">🎪 JUMP HAPPY</div>
+  <div class="footer-logo">Jump <span>Happy</span></div>
   <div class="social">
-    <a href="https://wa.me/5575988048535" title="WhatsApp">💬</a>
-    <a href="#" title="Instagram">📸</a>
-    <a href="#" title="Facebook">👍</a>
+    <a href="https://wa.me/5575988048535">💬</a>
+    <a href="#">📸</a>
+    <a href="#">👍</a>
   </div>
-  <p>📍 Atendemos toda a região • ⏰ Seg a Dom, 8h às 22h</p>
-  <p style="margin-top:15px;opacity:.5">© 2026 Jump Happy — Diversão que salta aos olhos! 🎈</p>
+  <p>Atendemos toda a região • Seg a Dom, 8h às 22h</p>
+  <p style="margin-top: 15px; opacity: 0.5;">© 2026 Jump Happy. Todos os direitos reservados.</p>
 </footer>
 
-<!-- WHATSAPP FLUTUANTE -->
-<a class="whats-float" href="https://wa.me/5575988048535?text=Olá! Quero um orçamento 🎈" title="Fale conosco">💬</a>
+<a href="https://wa.me/5575988048535" class="whats-float">💬</a>
 
 <script>
-// Menu mobile
-document.querySelectorAll('.menu a').forEach(a =>
-  a.addEventListener('click', () => document.querySelector('.menu').classList.remove('open')));
-
-// Reveal on scroll
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
-}, {threshold:.1});
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  // Fechar menu ao clicar em link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.remove('active');
+    });
+  });
 </script>
 </body>
 </html>
